@@ -1,0 +1,22 @@
+{
+  "name": "k8s-monitor-dashboard",
+  "version": "1.0.0",
+  "description": "Kubernetes-style cluster monitoring dashboard with Node.js, Docker, and GitHub Actions CI/CD",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "nodemon src/server.js",
+    "test": "jest --coverage"
+  },
+  "keywords": ["kubernetes", "docker", "devops", "monitoring", "dashboard", "nodejs", "ci-cd"],
+  "author": "mohdasifh77",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.18.2"
+  },
+  "devDependencies": {
+    "jest": "^29.7.0",
+    "nodemon": "^3.0.3",
+    "supertest": "^6.3.4"
+  }
+}

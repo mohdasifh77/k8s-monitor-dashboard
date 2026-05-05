@@ -1,0 +1,25 @@
+version: '3.9'
+
+services:
+  dashboard:
+    build:
+      context: .
+      target: production
+    container_name: k8s-monitor-dashboard
+    image: k8s-monitor-dashboard:latest
+    ports:
+      - "4000:4000"
+    environment:
+      - NODE_ENV=production
+      - PORT=4000
+      - APP_VERSION=1.0.0
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:4000/healthz"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+    labels:
+      - "project=k8s-monitor-dashboard"
+      - "maintainer=mohdasifh77"
